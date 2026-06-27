@@ -5,7 +5,10 @@ database
 
 from fastapi import APIRouter
 
+from services.orchestrator import process_query
 from rag.retriever import search_emails
+
+from agents.query_classification_agent import classify_query
 
 router = APIRouter(
     prefix="/search",
@@ -15,5 +18,5 @@ router = APIRouter(
 
 @router.get("/")
 def search(query:str):
-    return search_emails(query);
+    return process_query(query)
     

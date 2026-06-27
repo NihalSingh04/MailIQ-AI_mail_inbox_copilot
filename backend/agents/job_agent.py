@@ -2,16 +2,15 @@ from core.llm import client
 from core.config import MODEL_NAME
 from core.prompts import JOB_PROMPT
 
+from services.generate_context import generate_email_context
 
-def analyze_job_email(email_text: str):
-
-    prompt = JOB_PROMPT.format(
-        email=email_text
-    )
-
+def analyze_job_email(query_text:str,email_list: list):
+    email_context=generate_email_context(email_list)
     response = client.models.generate_content(
         model=MODEL_NAME,
-        contents=prompt
+        contents=JOB_PROMPT.format(query=query_text,context=email_context)
     )
 
     return response.text
+
+

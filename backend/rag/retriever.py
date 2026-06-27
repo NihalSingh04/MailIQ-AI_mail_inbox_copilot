@@ -1,5 +1,5 @@
 from rag.embeddings import (
-    generate_embedding
+    generate_embeddings
 )
 
 from rag.vectorstore import (
@@ -8,13 +8,25 @@ from rag.vectorstore import (
 
 
 def search_emails(
-    query: str
+    query: str,
+    category:str
 ):
-
-    embedding = generate_embedding(
+    embedding = generate_embeddings(
         query
     )
-
-    return search_by_embedding(
-        embedding
+    results = search_by_embedding(
+        embedding,category
     )
+
+    emails = []
+
+    for doc, metadata in zip(
+        results["documents"][0],
+        results["metadatas"][0]
+    ):
+        emails.append({
+            "content": doc,
+            "metadata": metadata
+        })
+
+    return emails

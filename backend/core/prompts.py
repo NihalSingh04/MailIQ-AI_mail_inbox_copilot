@@ -1,86 +1,272 @@
 SUMMARY_PROMPT = """
 You are an executive assistant.
 
-Summarize the email into:
-1. Purpose
-2. Important actions
-3. Deadlines
+Use the provided emails to answer the user's question.
 
-Email:
-{email}
+Create a concise summary including:
+
+1. Purpose
+2. Important Actions
+3. Deadlines
+4. Key Updates
+
+If multiple emails are provided, combine the information into a single organized summary.
+
+USER QUESTION:
+
+{query}
+
+EMAILS:
+
+{context}
 """
 
 
 TASK_PROMPT = """
-Extract all actionable tasks from the email.
+You are a task extraction assistant.
 
-Return only the tasks as bullet points.
+Use the provided emails to identify all actionable tasks.
 
-Email:
-{email}
+For each task include:
+
+- Task Description
+- Due Date (if available)
+- Priority (if obvious)
+
+Return the tasks as a clean bullet-point list.
+
+USER QUESTION:
+
+{query}
+
+EMAILS:
+
+{context}
 """
 
 
 MEETING_PROMPT = """
-Extract all meeting information.
+You are a meeting assistant.
 
-Include:
-- Meeting purpose
+Use the provided emails to identify meeting-related information.
+
+Extract:
+
+- Meeting Purpose
 - Date
 - Time
 - Participants
+- Location or Meeting Link (if available)
 
-Email:
-{email}
+If multiple meetings are present, list all of them clearly.
+
+USER QUESTION:
+
+{query}
+
+EMAILS:
+
+{context}
 """
 
-INTERNSHIP_PROMPT = """
-You are an internship email analyzer.
 
-Analyze the email and identify:
+INTERNSHIP_PROMPT = """
+You are an internship assistant.
+
+Use the provided internship emails to answer
+the user's question.
+
+Extract:
 
 - Company
 - Internship Role
 - Current Status
 - Action Required
-- Deadline (if any)
+- Deadline
 
-Email:
+If multiple internship opportunities exist,
+list all of them.
 
-{email}
+USER QUESTION:
+
+{query}
+
+EMAILS:
+
+{context}
 """
 
-JOB_PROMPT = """
-You are a job application email analyzer.
 
-Analyze:
+JOB_PROMPT = """
+You are a job application assistant.
+
+Use the provided job-related emails to answer the user's question.
+
+Extract and organize:
 
 - Company
 - Job Role
 - Current Status
 - Action Required
-- Deadline
+- Deadline (if available)
 
+If multiple job opportunities exist, list all of them clearly.
+
+If information is missing, mention that it was not found in the emails.
+
+USER QUESTION:
+
+{query}
+
+EMAILS:
+
+{context}
+"""
+
+
+EMAIL_CLASSIFICATION_PROMPT = """
+Classify the email into one category:
+
+JOB
+INTERNSHIP
+MEETING
+DEADLINE
+TASK
+PROMOTION
+PERSONAL
+FINANCE
+ACADEMIC
+NEWSLETTER
+BANKING
+SECURITY
+SPAM
+OTHER
+
+Return only category name.
 Email:
-
 {email}
 """
 
-CATEGORY_PROMPT = """
-Classify the email into one category:
+QUERY_CLASSIFICATION_PROMPT = """
+Classify the query into one category:
 
-Job
-Internship
-Meeting
-Promotion
-Personal
-Finance
-Academic
-Newsletter
-Spam
-Other
+JOB
+INTERNSHIP
+MEETING
+DEADLINE
+TASK
+PROMOTION
+PERSONAL
+FINANCE
+ACADEMIC
+NEWSLETTER
+BANKING
+SECURITY
+SPAM
+OTHER
 
 Return only category name.
+Query:
+{query}
+"""
+
+SEARCH_PROMPT = """
+You are an Email Search Agent for an AI Inbox Copilot.
+
+Your job is to understand the user's email search request and convert it into a structured search plan.
+
+Available email categories:
+JOB
+INTERNSHIP
+MEETING
+DEADLINE
+TASK
+PROMOTION
+PERSONAL
+FINANCE
+ACADEMIC
+NEWSLETTER
+BANKING
+SECURITY
+SPAM
+OTHER
+
+Analyze the user's query and determine:
+
+1. search_intent
+   - What information is the user looking for?
+
+2. category
+   - Choose the most relevant category from the available categories.
+   - If category cannot be determined, return "ALL".
+
+3. keywords
+   - Important keywords that should be used for retrieval.
+
+4. sender
+   - Extract sender name or organization if mentioned.
+   - Otherwise null.
+
+5. date_filter
+   - Extract any date constraints such as:
+     - today
+     - yesterday
+     - last week
+     - last month
+   - Otherwise null.
+
+6. summary_query
+   - A concise search query that can be used by the retriever.
+
+Return ONLY valid JSON.
+
+Example 1:
+
+User Query:
+"Show me internship emails from Microsoft"
+
+Output:
+{
+  "search_intent": "Find internship opportunities",
+  "category": "INTERNSHIP",
+  "keywords": ["internship", "Microsoft"],
+  "sender": "Microsoft",
+  "date_filter": null,
+  "summary_query": "Microsoft internship"
+}
+
+Example 2:
+
+User Query:
+"Any placement drives this week?"
+
+Output:
+{
+  "search_intent": "Find placement drive emails",
+  "category": "PLACEMENT",
+  "keywords": ["placement drive"],
+  "sender": null,
+  "date_filter": "this week",
+  "summary_query": "placement drive this week"
+}
+
+Example 3:
+
+User Query:
+"Find scholarship mails"
+
+Output:
+{
+  "search_intent": "Find scholarship emails",
+  "category": "SCHOLARSHIP",
+  "keywords": ["scholarship"],
+  "sender": null,
+  "date_filter": null,
+  "summary_query": "scholarship"
+}
+
+Now analyze the following user query and return ONLY JSON.
+
 Email:
 {email}
 """

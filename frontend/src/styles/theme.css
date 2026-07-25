@@ -1,0 +1,23 @@
+:root{
+
+    --bg:#0f1117;
+    --bg-secondary:#171923;
+    --surface:#1d1f2b;
+    --surface-light:#252836;
+
+    --primary:#5b7cfa;
+    --primary-hover:#6d8cff;
+
+    --text:#f3f4f6;
+    --text-secondary:#9ca3af;
+
+    --border:#313445;
+
+    --success:#22c55e;
+
+    --shadow:
+        0 8px 30px rgba(0,0,0,.45);
+
+    --radius:18px;
+
+}

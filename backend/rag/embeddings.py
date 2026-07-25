@@ -5,4 +5,5 @@ embedding_model=SentenceTransformer(
 )
 
 def generate_embeddings(text:str)->list[float]:
+    print("embeddings generated <<<<<<---------------->>>>>>")
     return embedding_model.encode(text).tolist()

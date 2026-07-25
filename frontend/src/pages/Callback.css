@@ -1,0 +1,30 @@
+.callback-page{
+
+    width:100vw;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+.loader{
+
+    text-align:center;
+
+}
+
+.loader h2{
+
+    font-size:32px;
+
+    margin-bottom:18px;
+
+}
+
+.loader p{
+
+    color:var(--text-light);
+
+}

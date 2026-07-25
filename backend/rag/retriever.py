@@ -1,32 +1,43 @@
-from rag.embeddings import (
-    generate_embeddings
-)
-
-from rag.vectorstore import (
-    search_by_embedding
-)
+from rag.embeddings import generate_embeddings
+from rag.vectorstore import search_by_embedding
 
 
-def search_emails(
+def search_chunks(
     query: str,
-    category:str
+    collection_name: str,
+    category: str | None = None,
 ):
-    embedding = generate_embeddings(
-        query
-    )
+    """
+    Retrieve the most relevant email chunks for a query.
+    """
+
+    embedding = generate_embeddings(query)
+
     results = search_by_embedding(
-        embedding,category
+        collection_name=collection_name,
+        embedding=embedding,
+        category=category,
     )
 
-    emails = []
+    retrieved_chunks = []
 
-    for doc, metadata in zip(
-        results["documents"][0],
-        results["metadatas"][0]
+    ids = results.get("ids", [[]])[0]
+    documents = results.get("documents", [[]])[0]
+    metadatas = results.get("metadatas", [[]])[0]
+
+    for chunk_id, document, metadata in zip(
+        ids,
+        documents,
+        metadatas,
     ):
-        emails.append({
-            "content": doc,
-            "metadata": metadata
-        })
+        retrieved_chunks.append(
+            {
+                "chunk_id": chunk_id,
+                "text": document,
+                "metadata": metadata,
+            }
+        )
 
-    return emails
+    print("<><><><> Retriever Executed <><><><>")
+
+    return retrieved_chunks

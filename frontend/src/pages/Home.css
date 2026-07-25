@@ -1,0 +1,67 @@
+.home{
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.hero{
+
+    background:white;
+
+    padding:60px;
+
+    border-radius:18px;
+
+    box-shadow:var(--shadow);
+
+    text-align:center;
+
+}
+
+.hero h1{
+
+    font-size:60px;
+
+    color:var(--primary);
+
+    margin-bottom:10px;
+
+}
+
+.hero p{
+
+    color:var(--text-light);
+
+    margin-bottom:40px;
+
+    font-size:18px;
+
+}
+
+.hero button{
+
+    background:var(--primary);
+
+    color:white;
+
+    padding:15px 30px;
+
+    border-radius:10px;
+
+    font-size:16px;
+
+    transition:.2s;
+
+}
+
+.hero button:hover{
+
+    background:var(--primary-hover);
+
+}

@@ -1,19 +1,24 @@
-from core.llm import client
-from core.config import MODEL_NAME
+from core.config import GROQ_MODEL_NAME
+from core.groq_llm import groq_client
 from core.prompts import INTERNSHIP_PROMPT
+from services.cleaner import clean_llm_response
 
-from services.generate_context import generate_email_context
 
-def analyze_internship_emails(query_text:str, email_list: list):
+def analyze_internship_emails(
+    query: str,
+    context: str,
+) -> str:
 
-    email_context=generate_email_context(email_list)
-
-    response = client.models.generate_content(
-        model=MODEL_NAME,
-        contents=INTERNSHIP_PROMPT.format(
-            query=query_text,
-            context=email_context
-        )
+    response = groq_client.chat.completions.create(
+        model=GROQ_MODEL_NAME,
+        messages=[{
+            "role":"user",
+            "content":INTERNSHIP_PROMPT.format(query=query,context=context)
+        }],
+        temperature=0,
     )
 
-    return response.text
+    answer = clean_llm_response(
+        response.choices[0].message.content
+    )
+    return answer

@@ -1,13 +1,13 @@
 from fastapi import APIRouter
 
 router = APIRouter(
-    prefix="/digest",
+    prefix="/chat",
     tags=["Digest"]
 )
 
 
-@router.get("/")
-def digest():
+@router.post("/")
+def chat():
     return {
         "message": "Digest endpoint coming soon"
     }

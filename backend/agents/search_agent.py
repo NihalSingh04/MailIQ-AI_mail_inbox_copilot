@@ -1,15 +1,23 @@
-from core.llm import client
-from core.config import MODEL_NAME
+from core.config import GROQ_MODEL_NAME
+from core.groq_llm import groq_client
 from core.prompts import SEARCH_PROMPT
+from services.cleaner import clean_llm_response
 
-from services.generate_context import generate_email_context
+def search_email(
+    query: str,
+    context: str,
+) -> str:
 
-def search_email(query_text:str,email_list:list):
-
-    email_context = generate_email_context(email_list)
-    response=client.models.generate_content(
-        model=MODEL_NAME,
-        content=SEARCH_PROMPT.format(query = query_text, context=email_context)
+    response = groq_client.chat.completions.create(
+        model=GROQ_MODEL_NAME,
+        messages=[{
+            "role":"user",
+            "content":SEARCH_PROMPT.format(query=query, context=context)
+        }],
+        temperature=0,
+        
     )
-
-    return response.text
+    answer = clean_llm_response(
+        response.choices[0].message.content
+    )
+    return answer

@@ -1,14 +1,21 @@
 """
-this route is responsible for search fascilites in the project, from getting the queries to searching it in the 
-database
+This route handles natural language search queries by
+passing them to the MailIQ LangGraph workflow.
 """
 
 from fastapi import APIRouter
 
 from services.orchestrator import process_query
-from rag.retriever import search_emails
-
 from agents.query_classification_agent import classify_query
+from rag.retriever import search_chunks
+from services.generate_context import generate_email_context
+
+from graph.builder import mailiq_graph
+
+from graph.state import GraphState
+
+from langchain_core.messages import HumanMessage
+
 
 router = APIRouter(
     prefix="/search",
@@ -17,6 +24,13 @@ router = APIRouter(
 
 
 @router.get("/")
-def search(query:str):
-    return process_query(query)
-    
+def search(
+    query: str,
+    conversation_id: str,
+):
+
+    return process_query(
+        query=query,
+        conversation_id=conversation_id,
+    )
+

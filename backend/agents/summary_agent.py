@@ -1,18 +1,23 @@
-from core.llm import client
-from core.config import MODEL_NAME
+from core.config import GROQ_MODEL_NAME
+from core.groq_llm import groq_client
 from core.prompts import SUMMARY_PROMPT
+from services.cleaner import clean_llm_response
 
-from services.generate_context import generate_email_context
+def summarize_email(
+    query: str,
+    context: str,
+) -> str:
 
-def summarize_email(query_text:str,email_list:list):
-
-    email_context=generate_email_context(email_list)
-
-    response=client.models.generate_content(
-        model=MODEL_NAME,
-        contents=SUMMARY_PROMPT.format(query=query_text, context = email_context)
+    response = groq_client.chat.completions.create(
+        model=GROQ_MODEL_NAME,
+        messages=[{
+            "role":"user",
+            "content":SUMMARY_PROMPT.format(query=query, context=context)
+        }],
+        temperature=0,
+        
     )
-
-    response_text=response.candidates[0].content.parts[0].text
-    return response_text
-    
+    answer = clean_llm_response(
+        response.choices[0].message.content
+    )
+    return answer

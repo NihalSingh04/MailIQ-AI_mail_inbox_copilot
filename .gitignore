@@ -15,4 +15,10 @@ node_modules/
 dist/
 build/
 
+backend/**/mailiq_memory*.db
+backend/**/mailiq_memory*.db-shm
+backend/**/mailiq_memory*.db-wal
+
+backend/vector_db/
+
 backend/tests/

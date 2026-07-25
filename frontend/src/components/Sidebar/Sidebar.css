@@ -1,0 +1,254 @@
+/* ==========================================
+   Sidebar
+========================================== */
+
+.sidebar{
+
+    width:100%;
+    height:100vh;
+
+    background:linear-gradient(
+        180deg,
+        #171923 0%,
+        #13151d 100%
+    );
+
+    border-right:1px solid rgba(255,255,255,.06);
+
+    display:flex;
+    flex-direction:column;
+
+    padding:28px 22px;
+
+    overflow-y:auto;
+
+}
+
+
+/* ==========================================
+   Logo
+========================================== */
+
+.sidebar h2{
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    color:white;
+
+    font-size:28px;
+    font-weight:700;
+
+    margin-bottom:35px;
+
+    letter-spacing:-.5px;
+
+}
+
+
+/* ==========================================
+   Divider
+========================================== */
+
+.sidebar hr{
+
+    border:none;
+
+    border-top:1px solid rgba(255,255,255,.06);
+
+    margin:18px 0;
+
+}
+
+
+/* ==========================================
+   Section Heading
+========================================== */
+
+.sidebar h3{
+
+    color:#8b93a7;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    text-transform:uppercase;
+
+    letter-spacing:1.5px;
+
+    margin-bottom:12px;
+
+}
+
+
+/* ==========================================
+   Status Card
+========================================== */
+
+.status{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:14px 18px;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,.03);
+
+    border:1px solid rgba(255,255,255,.05);
+
+    margin-bottom:12px;
+
+}
+
+.status p{
+
+    color:#d1d5db;
+
+    font-size:15px;
+
+}
+
+.status span{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    color:#22c55e;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+.status span::before{
+
+    content:"";
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+    background:#22c55e;
+
+    box-shadow:0 0 10px #22c55e;
+
+}
+
+
+/* ==========================================
+   Prompt Buttons
+========================================== */
+
+.sidebar button{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    width:100%;
+
+    padding:16px 18px;
+
+    margin-bottom:8px;
+
+    background:transparent;
+
+    border:none;
+
+    border-radius:14px;
+
+    color:#b5bccb;
+
+    font-size:15px;
+
+    transition:.25s;
+
+}
+
+.sidebar button:hover{
+
+    background:#242836;
+
+    color:white;
+
+    transform:translateX(4px);
+
+}
+
+
+/* ==========================================
+   Active Button
+========================================== */
+
+.sidebar button.active{
+
+    background:linear-gradient(
+        135deg,
+        rgba(59,130,246,.22),
+        rgba(37,99,235,.15)
+    );
+
+    color:white;
+
+    border:1px solid rgba(59,130,246,.25);
+
+}
+
+
+/* ==========================================
+   Footer
+========================================== */
+
+.sidebar-footer{
+
+    margin-top:auto;
+
+    padding-top:25px;
+
+}
+
+.sidebar-footer button{
+
+    background:#202432;
+
+}
+
+.sidebar-footer button:hover{
+
+    background:#2b3042;
+
+}
+
+
+/* ==========================================
+   Scrollbar
+========================================== */
+
+.sidebar::-webkit-scrollbar{
+
+    width:6px;
+
+}
+
+.sidebar::-webkit-scrollbar-thumb{
+
+    background:#3d4255;
+
+    border-radius:20px;
+
+}

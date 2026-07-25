@@ -1,8 +1,9 @@
-import base64
+from email.utils import getaddresses
 
 """
-this is just extracting the header for the fetching of the mail
+Extract and normalize Gmail headers.
 """
+
 
 def extract_headers(message):
 
@@ -20,38 +21,17 @@ def extract_headers(message):
 
         extracted[name] = value
 
-    return extracted
+    recipients = [
+        address
+        for _, address in getaddresses(
+            [extracted.get("To", "")]
+        )
+    ]
 
-
-
-# def extract_body(message):
-#     payload = message.get("payload", {})
-
-#     body_data = (
-#         payload.get("body", {})
-#         .get("data")
-#     )
-
-#     if body_data:
-#         return base64.urlsafe_b64decode(
-#             body_data
-#         ).decode(
-#             "utf-8",
-#             errors="ignore"
-#         )
-
-#     parts = payload.get("parts", [])
-#     for part in parts:
-#         if part.get("mimeType") == "text/plain":
-#             body_data = (
-#                 part.get("body", {})
-#                 .get("data")
-#             )
-#             if body_data:
-#                 return base64.urlsafe_b64decode(
-#                     body_data
-#                 ).decode(
-#                     "utf-8",
-#                     errors="ignore"
-#                 )
-#     return ""
+    return {
+        "subject": extracted.get("Subject", ""),
+        "sender": extracted.get("From", ""),
+        "recipients": recipients,
+        "date": extracted.get("Date", ""),
+        "message_id": extracted.get("Message-ID", ""),
+    }

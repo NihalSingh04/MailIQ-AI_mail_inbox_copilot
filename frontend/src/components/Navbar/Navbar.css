@@ -1,0 +1,242 @@
+/* ==========================================
+   Navbar
+========================================== */
+
+.navbar{
+
+    width:100%;
+    height:72px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 32px;
+
+    background:rgba(18,20,28,.75);
+
+    backdrop-filter:blur(18px);
+
+    border-bottom:1px solid rgba(255,255,255,.06);
+
+    position:sticky;
+    top:0;
+
+    z-index:100;
+
+}
+
+
+/* ==========================================
+   Left Section
+========================================== */
+
+.navbar-left{
+
+    display:flex;
+    align-items:center;
+    gap:16px;
+
+}
+
+.logo{
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    color:white;
+
+    font-size:26px;
+
+    font-weight:700;
+
+    letter-spacing:-.5px;
+
+}
+
+.logo-icon{
+
+    width:42px;
+    height:42px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:14px;
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #4f7dff
+    );
+
+    box-shadow:
+        0 8px 25px rgba(37,99,235,.35);
+
+    font-size:22px;
+
+}
+
+
+/* ==========================================
+   Center
+========================================== */
+
+.navbar-title{
+
+    color:#9ca3af;
+
+    font-size:15px;
+
+    font-weight:500;
+
+}
+
+
+/* ==========================================
+   Right Section
+========================================== */
+
+.navbar-right{
+
+    display:flex;
+    align-items:center;
+    gap:18px;
+
+}
+
+
+/* ==========================================
+   Status
+========================================== */
+
+.connection-status{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    padding:10px 16px;
+
+    border-radius:999px;
+
+    background:rgba(34,197,94,.12);
+
+    border:1px solid rgba(34,197,94,.25);
+
+    color:#22c55e;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+.connection-status::before{
+
+    content:"";
+
+    width:8px;
+    height:8px;
+
+    border-radius:50%;
+
+    background:#22c55e;
+
+    box-shadow:0 0 10px #22c55e;
+
+}
+
+
+/* ==========================================
+   User Button
+========================================== */
+
+.user-avatar{
+
+    width:42px;
+    height:42px;
+
+    border-radius:50%;
+
+    background:linear-gradient(
+        135deg,
+        #3b82f6,
+        #2563eb
+    );
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    color:white;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.user-avatar:hover{
+
+    transform:scale(1.06);
+
+}
+
+
+/* ==========================================
+   Generic Buttons
+========================================== */
+
+.navbar button{
+
+    background:#202432;
+
+    color:white;
+
+    border:none;
+
+    padding:10px 18px;
+
+    border-radius:12px;
+
+    transition:.25s;
+
+}
+
+.navbar button:hover{
+
+    background:#2d3346;
+
+}
+
+
+/* ==========================================
+   Mobile
+========================================== */
+
+@media(max-width:768px){
+
+    .navbar{
+
+        padding:0 18px;
+
+    }
+
+    .navbar-title{
+
+        display:none;
+
+    }
+
+    .connection-status{
+
+        display:none;
+
+    }
+
+}

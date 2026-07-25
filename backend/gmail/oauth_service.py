@@ -7,7 +7,7 @@ from google_auth_oauthlib.flow import Flow
 CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID")
 CLIENT_SECRET = os.getenv("GOOGLE_CLIENT_SECRET")
 
-REDIRECT_URI = "http://localhost:8000/inbox/auth/callback"
+REDIRECT_URI = "http://localhost:8000/api/auth/callback"
 
 SCOPES = [
     "https://www.googleapis.com/auth/userinfo.email",

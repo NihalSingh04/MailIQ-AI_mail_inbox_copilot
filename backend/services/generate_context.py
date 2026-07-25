@@ -1,21 +1,29 @@
-def generate_email_context(emails:list):
+def generate_email_context(chunks: list):
+
     context = ""
 
-    for idx, email in enumerate(emails, start=1):
+    for idx, chunk in enumerate(chunks, start=1):
+
+        metadata = chunk["metadata"]
 
         context += f"""
-        EMAIL {idx}
+        CHUNK {idx}
 
         Sender:
-        {email["sender"]}
+        {metadata["sender"]}
 
         Subject:
-        {email["subject"]}
+        {metadata["subject"]}
 
-        Body:
-        {email["body"]}
+        Date:
+        {metadata["date"]}
+
+        Content:
+        {chunk["text"]}
 
         -----------------------
         """
+
+        print("<><><>generate email context executed<><><>")
 
     return context

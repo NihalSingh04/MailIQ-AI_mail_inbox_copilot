@@ -1,6 +1,7 @@
 from datetime import date
-from pydantic import BaseModel
 from typing import Optional
+
+from pydantic import BaseModel, Field
 
 
 class Attachment(BaseModel):
@@ -12,9 +13,20 @@ class Attachment(BaseModel):
 
 class Email(BaseModel):
     id: str
+
+    thread_id: str
+    message_id: str
+
     subject: str
     sender: str
-    date:str
+    recipients: list[str] = Field(default_factory=list)
+
+    date: str
+
     snippet: str
+
     email_body: Optional[str] = None
-    attachments: list[Attachment] = []
+
+    labels: list[str] = Field(default_factory=list)
+
+    attachments: list[Attachment] = Field(default_factory=list)
